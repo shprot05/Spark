@@ -1,0 +1,35 @@
+import sys
+from spark_utils import get_spark_session
+from data_loader import load_data
+import queries
+
+
+def main():
+    # Инициализация Spark
+    spark = get_spark_session()
+    print("Spark сессия успешно создана.")
+
+    try:
+        # Загрузка данных
+        dfs = load_data(spark)
+
+        # Выполнение запросов
+        queries.run_category_film_count(dfs)
+        queries.run_actor_film_count(dfs)
+        queries.run_revenue_by_category(dfs)
+        queries.run_missing_inventory(dfs)
+        queries.run_top_actors_in_children(dfs)
+        queries.run_active_customers_by_city(dfs)
+        queries.run_complex_city_analysis(dfs)
+
+    except Exception as e:
+        print(f"Критическая ошибка выполнения: {e}")
+
+    finally:
+        # Завершение работы
+        spark.stop()
+        print("\nSpark сессия остановлена.")
+
+
+if __name__ == "__main__":
+    main()
